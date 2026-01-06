@@ -1,0 +1,79 @@
+#most frequent element based on input k
+nums=[1,1,1,2,2,3,4,4,4,4]
+k=2
+from collections import Counter
+counter=Counter(nums)
+res=[num for num,_ in counter.most_common(k)]
+print(res)
+----------------------------------------------------------------
+s = "bananab"
+result = []
+
+# Collect all substrings of length >= 3
+for i in range(len(s)):
+    for j in range(i+3, len(s)+1):
+        substring = s[i:j]
+        if substring == substring[::-1] and substring not in result:
+            result.append(substring)
+
+print(result)
+----------------------------------------------------------------------
+data = """{'CSP_ID': 14, 'CSP_PORT_NUM': 25,
+'RECEIVED_TIMEFORMATTED': '2025/10/09 10:59:53 IST',
+'PACKET_TIMEFORMATTED': '2025/10/09 10:59:53 IST',
+'TLM_ID': 25, 'SPACECRAFT_ID': 0,
+'CPBF_CLI_RESPONSE': 'CW_LOCK=1, STG_PRSTN=1, SUCCESS',
+'DMD_STATE=5, FEC_DEC_LOCK=1, EST_SNR=13.12, TRMARG=84.288399, RX_PWR=-42.178196'}"""
+
+import re
+res=re.search(r"EST_SNR=([\d.]+)",data)
+if res:
+    print(res.group(1))
+--------------------------------------------------
+import re
+
+pat = re.compile(
+    r'^((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}'
+    r'(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)$'
+)
+
+def valid(ip):
+    return bool(pat.match(ip))
+
+
+ips = ["12.456", "12.45.61.71", "192.168.1.1", "256.1.1.1"]
+
+for ip in ips:
+    if valid(ip):
+        print(f"{ip} is a valid IP address")
+    else:
+        print(f"{ip} is NOT a valid IP address")
+-----------------------------------------------------
+d = [1, [2, 3, [4, 5]], [3, 6, 9], [[2, 6, 7]]]
+
+res = []
+
+while d:
+    item = d.pop(0)
+    if isinstance(item, list):
+        d = item + d   # expand list
+    else:
+        res.append(item)
+
+print(res)
+
+------------------------------------------------------
+another method with recursive
+def flatten(lst, res):
+    for i in lst:
+        if isinstance(i, list):
+            flatten(i, res)
+        else:
+            res.append(i)
+
+d = [1, [2, 3, [4, 5]], [3, 6, 9], [[2, 6, 7]]]
+res = []
+
+flatten(d, res)
+print(res)
+-----------------------------------------------------
